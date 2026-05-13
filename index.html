@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZestyWeather | Modern Weather Forecast</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%225%22 y=%22.85em%22 font-size=%2280%22>🍋</text></svg>">
+    <meta name="description"
+        content="A modern, responsive weather forecast application with a zesty lemon theme. Get real-time weather updates for any city.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons (Small subset via CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob" style="top: 10%; left: 10%;"></div>
+        <div class="blob" style="bottom: 10%; right: 10%; background: var(--zesty-green);"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <div class="brand">
+                <div class="logo">🍋</div>
+                <h1>Zesty<span>Weather</span></h1>
+            </div>
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Explore city weather..." spellcheck="false">
+                <button id="searchBtn" title="Search">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="loader" class="loader"></div>
+        <div id="errorMsg" class="error-msg">City not found. Please try again.</div>
+
+        <section id="weatherDisplay" class="weather-info">
+            <div class="city-name" id="cityName">--</div>
+            <div class="date" id="currentDate">--</div>
+
+            <div class="temp-container">
+                <img src="" alt="Weather Icon" class="weather-icon" id="weatherIcon">
+                <div class="temperature" id="temp"></div>
+            </div>
+
+            <div class="description" id="weatherDesc">--</div>
+
+            <div class="details">
+                <div class="detail-item">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div>
+                        <span>Humidity</span>
+                        <strong id="humidity">--</strong>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-wind"></i>
+                    <div>
+                        <span>Wind Speed</span>
+                        <strong id="windSpeed">--</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Day Forecast -->
+            <div class="forecast" id="forecastSection">
+                <h3 class="forecast-title">5-Day Forecast</h3>
+                <div class="forecast-list" id="forecastList">
+                    <!-- Forecast items will be injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+services:
+  zesty-weather:
+    build: .
+    ports:
+      - "8081:80"
+    container_name: zesty-weather-app
+    restart: always
